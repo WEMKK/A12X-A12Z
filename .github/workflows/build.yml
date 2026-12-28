@@ -15,7 +15,7 @@ jobs:
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
       - name: Build Dopamine
         run: |
-          xcodebuild -workspace Dopamine.xcworkspace \
+          xcodebuild -project Dopamine.xcodeproj \
           -scheme Dopamine \
           -destination 'generic/platform=iOS' \
           -configuration Release \
