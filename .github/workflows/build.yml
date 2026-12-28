@@ -1,0 +1,30 @@
+name: Build Custom Dopamine Terminus
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Setup Theos
+        run: |
+          git clone https://github.com/theos/theos.git ~/theos
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+      - name: Build Dopamine
+        run: |
+          xcodebuild -workspace Dopamine.xcworkspace \
+          -scheme Dopamine \
+          -destination 'generic/platform=iOS' \
+          -configuration Release \
+          CODE_SIGNING_ALLOWED=NO \
+          CODE_SIGNING_REQUIRED=NO
+      - name: Find IPA
+        run: find . -name "*.ipa"
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: custom-dopamine
+          path: ./build/Release-iphoneos/*.ipa
